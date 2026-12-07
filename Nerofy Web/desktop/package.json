@@ -1,0 +1,25 @@
+{
+  "name": "nerofy-desktop",
+  "productName": "Nerofy",
+  "version": "1.0.0",
+  "description": "Nerofy untuk Windows",
+  "main": "main.js",
+  "author": "Nerofy",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "id.nerofy.desktop",
+    "productName": "Nerofy",
+    "files": ["main.js", "app/**/*"],
+    "icon": "app/img/icon-512.png",
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
