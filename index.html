@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<title>Nerofy</title>
+<meta name="description" content="Nerofy: pemutar musik dengan lirik tersinkron, tampilan kaca ala iOS. Versi web dan desktop.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="app">
+  <main id="main">
+    <header id="topbar">
+      <button class="ib" id="tb-back" aria-label="Kembali" data-ic="chevl"></button>
+      <button class="tb-brand" data-go="home" aria-label="Beranda"><img src="img/icon-192.png" alt="" width="32" height="32"><b>Nerofy</b></button>
+      <b id="tb-title"></b>
+      <span class="grow"></span>
+      <label class="gsearch"><span data-ic="search"></span><input id="gq" type="search" placeholder="Cari lagu, artis, genre" autocomplete="off" aria-label="Cari lagu"><kbd>/</kbd></label>
+      <span class="grow"></span>
+      <button class="ib" id="tb-install" hidden aria-label="Pasang aplikasi" title="Pasang sebagai aplikasi" data-ic="dl"></button>
+      <button class="me-av" data-go="settings" aria-label="Setelan"><img src="img/avatar.png" alt="" width="40" height="40"></button>
+    </header>
+    <div id="scroll"><div id="view" tabindex="-1"></div></div>
+  </main>
+</div>
+
+<div id="island" data-s="off" aria-label="Pulau Dinamis">
+  <div class="is-body">
+    <span class="is-gloss"></span>
+    <button class="is-art" id="is-open" aria-label="Buka pemutar"><img id="is-img" alt=""></button>
+    <span class="is-tt"><b id="is-t"></b><small id="is-a"></small></span>
+    <span class="is-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <div class="is-ctl">
+      <button class="is-b" data-step="-1" aria-label="Sebelumnya" data-ic="prev"></button>
+      <button class="is-b is-pp" id="i-play" aria-label="Putar atau jeda"></button>
+      <button class="is-b" data-step="1" aria-label="Berikutnya" data-ic="next"></button>
+    </div>
+    <span class="is-bar"><i id="is-prog"></i></span>
+  </div>
+</div>
+
+<div id="dock" hidden>
+  <div class="d-info">
+    <button class="d-art" id="d-open" aria-label="Buka pemutar"><img id="d-img" alt=""></button>
+    <span class="d-tt"><b id="d-t"></b><small id="d-a"></small></span>
+    <button class="ib" id="d-fav" aria-label="Sukai" data-ic="heart"></button>
+  </div>
+  <div class="d-mid">
+    <div class="d-ctl">
+      <button class="ib sm" id="d-shuf" aria-label="Acak" data-ic="shuffle" aria-pressed="false"></button>
+      <button class="ib" data-step="-1" aria-label="Sebelumnya" data-ic="prev"></button>
+      <button class="pp" id="d-play" aria-label="Putar atau jeda"></button>
+      <button class="ib" data-step="1" aria-label="Berikutnya" data-ic="next"></button>
+      <button class="ib sm" id="d-rep" aria-label="Ulangi" data-ic="repeat" aria-pressed="false"></button>
+    </div>
+    <div class="d-seek"><span id="d-cur">0:00</span><input type="range" class="rng" id="d-range" min="0" max="1000" value="0" aria-label="Posisi lagu"><span id="d-dur">0:00</span></div>
+  </div>
+  <div class="d-ext">
+    <button class="ib sm" id="d-lyr" aria-label="Lirik" data-ic="lyrics"></button>
+    <button class="ib sm" id="d-q" aria-label="Antrean" data-ic="queue"></button>
+    <button class="ib sm" id="d-vol-ic" aria-label="Bisukan" data-ic="vol"></button>
+    <input type="range" class="rng vol" id="d-vol" min="0" max="100" value="80" aria-label="Volume">
+    <button class="ib sm" id="d-exp" aria-label="Perluas" data-ic="chevu"></button>
+  </div>
+  <i class="d-prog" id="d-prog"></i>
+</div>
+
+<nav id="tabbar" aria-label="Navigasi"></nav>
+
+<section id="np" aria-label="Sedang diputar" aria-hidden="true">
+  <div class="np-bg"><i id="np-bg1"></i><i id="np-bg2"></i></div>
+  <header class="np-top">
+    <button class="ib" id="np-close" aria-label="Tutup pemutar" data-ic="chevd"></button>
+    <span class="np-ctx"><small>Sedang diputar</small><b id="np-ctx"></b></span>
+    <button class="ib" id="np-more" aria-label="Opsi lagu" data-ic="more"></button>
+  </header>
+  <div class="np-body">
+    <div class="np-left">
+      <div class="np-cover"><img id="np-img" alt="Sampul lagu"></div>
+      <div class="np-meta">
+        <div class="np-tt"><h2 id="np-t"></h2><p id="np-a"></p></div>
+        <button class="ib bubble" id="np-fav" aria-label="Sukai" data-ic="heart"></button>
+      </div>
+      <div class="np-seek">
+        <input type="range" class="rng big" id="np-range" min="0" max="1000" value="0" aria-label="Posisi lagu">
+        <div class="np-times"><span id="np-cur">0:00</span><span id="np-prev" class="np-badge" hidden>Pratinjau 30 dtk</span><span id="np-dur">0:00</span></div>
+      </div>
+      <div class="np-ctl">
+        <button class="ib sm" id="np-shuf" aria-label="Acak" data-ic="shuffle" aria-pressed="false"></button>
+        <button class="ib lg" data-step="-1" aria-label="Sebelumnya" data-ic="prev"></button>
+        <button class="pp xl" id="np-play" aria-label="Putar atau jeda"></button>
+        <button class="ib lg" data-step="1" aria-label="Berikutnya" data-ic="next"></button>
+        <button class="ib sm" id="np-rep" aria-label="Ulangi" data-ic="repeat" aria-pressed="false"></button>
+      </div>
+      <div class="np-vol"><span data-ic="vol0"></span><input type="range" class="rng" id="np-vol" min="0" max="100" value="80" aria-label="Volume"><span data-ic="vol"></span></div>
+    </div>
+    <div class="np-right">
+      <div class="seg np-tabs" id="np-tabs" role="tablist">
+        <button data-nptab="lyrics" aria-pressed="true">Lirik</button>
+        <button data-nptab="queue" aria-pressed="false">Antrean</button>
+        <button data-nptab="video" aria-pressed="false">Video</button>
+      </div>
+      <div class="np-panel" id="np-lyrics-wrap">
+        <div class="ly-tools" id="ly-tools">
+          <button data-lt="sz-" aria-label="Perkecil">A−</button><button data-lt="sz+" aria-label="Perbesar">A+</button>
+          <button data-lt="off-" aria-label="Lirik lebih awal">−0,5 dtk</button><button data-lt="off+" aria-label="Lirik lebih lambat">+0,5 dtk</button>
+          <button data-lt="st" id="ly-style">Klasik</button><button data-lt="copy">Salin</button>
+        </div>
+        <div id="lyrics" data-st="classic"></div>
+        <p id="ly-hint" hidden>Lagu pratinjau 30 detik dipotong dari tengah lagu. Klik baris yang sedang terdengar untuk menyelaraskan lirik.</p>
+      </div>
+      <div class="np-panel" id="np-queue" hidden></div>
+    </div>
+  </div>
+
+  <div id="vid" data-s="rain" data-f="bold" hidden>
+    <div class="v-bg" id="v-bg"></div><div class="v-grade"></div><canvas id="v-cv"></canvas><div class="v-vig"></div>
+    <div class="v-top">
+      <button class="ib bubble" id="v-back" aria-label="Kembali ke pemutar" data-ic="chevd"></button>
+      <span class="grow"></span>
+      <button class="pill" id="v-scene">Hujan</button>
+      <button class="pill" id="v-font">Tebal</button>
+    </div>
+    <div class="v-txt"><div class="v-line" id="v-line"></div><div class="v-song" id="v-song"></div></div>
+    <div class="v-wm" id="v-wm"><img src="img/avatar.png" alt=""><b id="v-wmt"></b></div>
+    <div class="v-bot">
+      <button class="ib bubble" data-step="-1" aria-label="Sebelumnya" data-ic="prev"></button>
+      <button class="pp lg" id="v-play" aria-label="Putar atau jeda"></button>
+      <button class="ib bubble" data-step="1" aria-label="Berikutnya" data-ic="next"></button>
+    </div>
+    <div class="v-bar"><i id="v-prog"></i></div>
+  </div>
+</section>
+
+<div id="mx" hidden>
+  <div class="mx-bg"><i id="mx-bga"></i><i id="mx-bgb"></i></div>
+  <header class="np-top">
+    <button class="ib bubble" id="mx-close" aria-label="Tutup mashup" data-ic="chevd"></button>
+    <span class="np-ctx"><small>Mashup</small><b>Gabung dua lagu</b></span>
+    <span style="width:40px"></span>
+  </header>
+  <div class="mx-stage">
+    <button class="mx-slot" data-mxs="a"><span class="mx-card" id="mx-ca"><img id="mx-ia" alt=""><em>Pilih lagu A</em></span><b id="mx-ta">Lagu A</b><small id="mx-aa"></small></button>
+    <span class="mx-x">+</span>
+    <button class="mx-slot" data-mxs="b"><span class="mx-card" id="mx-cb"><img id="mx-ib" alt=""><em>Pilih lagu B</em></span><b id="mx-tb">Lagu B</b><small id="mx-ab"></small></button>
+  </div>
+  <div class="mx-ctl glass">
+    <button class="ib" id="mx-loop" aria-pressed="true" aria-label="Ulangi" data-ic="repeat"></button>
+    <button class="pp lg" id="mx-play" aria-label="Putar atau jeda"></button>
+    <span class="mx-prog"><i id="mx-prog"></i></span>
+  </div>
+</div>
+
+<div id="veil"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sbody"></div></div>
+<div id="pop" role="menu" hidden></div>
+<div id="snack" hidden role="status"></div>
+<div id="drop" hidden><div><span data-ic="note"></span><b>Lepas untuk memutar</b><small>File musik dari komputer Anda</small></div></div>
+<input type="file" id="files" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg,.opus,.aac" multiple hidden>
+<input type="file" id="folder" webkitdirectory multiple hidden>
+<input type="file" id="backup" accept="application/json,.json" hidden>
+
+<script src="js/data.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
